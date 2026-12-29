@@ -1,4 +1,4 @@
-/* Minijuegos: destinos, mochila, ruleta y mapa */
+/* Minijuegos: destinos, mochila, ruleta y expedición al Amazonas */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -156,35 +156,44 @@
     S.addEventListener('click', e => { if (e.target.closest('.girar2')) { R.scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' }); setTimeout(girar, quieto ? 0 : 550); } });
   }
 
-  /* ── 4. Mapa de Colombia ── */
+  /* ── 4. Expedición al Amazonas: un destino, tres momentos ── */
   {
-    const J = $('#juegoMapa'), M = MAPA, E = D.expediciones, vis = []; let act = null;
-    const lado = { selva: [-34, 12, 'end'], nevado: [36, 12, 'start'], desierto: [-38, 14, 'end'] };
-    J.innerHTML = `<div class="mapa"><h3 class="t2">Elige tu próxima expedición</h3><p>Visita los tres escenarios del mapa.</p>
+    const J = $('#juegoMapa'), M = MAPA, A = D.amazonas, vis = new Set(), O = [371, 579], C = [560, 760], Z = M.pt.amazonas; let act = -1, viajando = null;
+    J.innerHTML = `<div class="mapa"><h3 class="t2">Prepara la próxima expedición</h3><p>Viaja al Amazonas y descubre qué prendas acompañan cada momento.</p>
       <svg class="co" viewBox="-10 -20 ${M.w + 20} ${M.h + 30}" role="group" aria-label="Mapa de Colombia"><path class="sil" d="${M.outline}"/>${M.rel.map((d, i) => `<path class="rel" d="${d}" opacity="${.22 + i * .1}"/>`).join('')}
-      <path id="tramo" fill="none" stroke="#8FC1DE" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 16"/>
-      ${Object.entries(E).map(([k, e]) => { const [x, y] = M.pt[k], [dx, dy, an] = lado[k]; return `<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="Explorar ${e.n}" transform="translate(${x} ${y})"><circle class="h" r="30"/><circle class="c" r="20"/><path class="k" d="M-9 0l7 7 12-13"/><text class="n" x="${dx}" y="${dy}" text-anchor="${an}">${e.n}</text></g>`; }).join('')}</svg></div><div class="ficha" aria-live="polite"></div>`;
-    const F = $('.ficha', J);
-    const inicio = () => { F.innerHTML = `<img src="${foto('nevado')}" alt=""><div><p class="t2">¿Selva, nevado o desierto?</p><p class="grande">Toca un punto del mapa para ver el destino, su clima y las prendas TOPARA que irían con LOS40.</p></div>`; };
-    const tramo = () => {
-      const p = vis.map(k => M.pt[k]); let d = '';
-      for (let i = 1; i < p.length; i++) { const [a, b] = [p[i - 1], p[i]], mx = (a[0] + b[0]) / 2 + (b[1] - a[1]) * .18, my = (a[1] + b[1]) / 2 - (b[0] - a[0]) * .18; d += `M${a}Q${mx} ${my} ${b}`; }
-      $('#tramo').setAttribute('d', d || 'M0 0');
+      <path id="tramo" fill="none" stroke="#8FC1DE" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 16"/>
+      <g class="origen" transform="translate(${O})"><circle r="11"/><text x="-24" y="10" text-anchor="end">Bogotá</text></g>
+      <g class="pin" tabindex="0" role="button" aria-label="Viajar al Amazonas" transform="translate(${Z})"><circle class="h" r="34"/><circle class="c" r="22"/><path class="k" d="M-9 0l7 7 12-13"/><text class="n" x="0" y="74" text-anchor="middle">Amazonas</text></g></svg></div><div class="ficha" aria-live="polite"></div>`;
+    const F = $('.ficha', J), pin = $('.pin', J);
+    const inicio = () => { F.innerHTML = `<img src="${foto('selva2')}" alt=""><div><p class="t2">Próxima parada: Amazonas</p><p class="grande">Una sola expedición, en uno de los lugares más extraordinarios de Colombia.</p><div class="bots sigue"><button class="btn viajar">${ic('compass')}Viajar al Amazonas</button></div></div>`; };
+    /* Dibuja la ruta Bogotá–Amazonas hasta la fracción t */
+    const tramo = t => {
+      const l = (a, b) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], q = l(O, C), r = l(C, Z);
+      $('#tramo').setAttribute('d', t ? `M${O}Q${q} ${l(q, r)}` : 'M0 0');
     };
-    const ir = k => {
-      if (k === act) return; act = k; const nuevo = !vis.includes(k); if (nuevo) vis.push(k); const e = E[k], fin = vis.length === 3;
-      $$('.pin', J).forEach(p => { p.classList.toggle('on', p.dataset.k === k); p.classList.toggle('ok', vis.includes(p.dataset.k)); }); tramo();
-      F.innerHTML = `<img src="${foto(e.img)}" alt="Fotografía de referencia: ${e.n.toLowerCase()}" style="object-position:${e.pos}"><div><p class="t2">${e.t}</p><p class="grande">${e.d}</p><p class="cl">${ic(e.ic)}${e.c}</p><div class="prendas">${e.p.map(p => `<div><img src="${prod(p)}" alt=""><span>${P[p][1]} ${P[p][0]}</span></div>`).join('')}</div>
-        ${fin ? `<div class="fin3"><p class="t2">Tres escenarios. Tres climas.<br>Una marca que nos acompaña.</p><button class="btn v s otra">${ic('rotate-ccw')}Volver a explorar</button></div>` : `<div class="bots sigue">${Object.keys(E).filter(x => !vis.includes(x)).map(x => `<button class="btn s" data-k="${x}">${ic('arrow-right')}${E[x].n}</button>`).join('')}</div>`}</div>`;
-      gsap.fromTo($('.ficha>img', J), { scale: 1.18 }, { scale: 1, duration: dur(1.2), ease: 'power2.out' }); entra($$('.ficha>div>*', J), { stagger: dur(.07) });
+    const ver = i => {
+      if (i === act) return; act = i; vis.add(i); const e = A.m[i], fin = vis.size === 3;
+      F.innerHTML = `<img src="${foto(e.img)}" alt="Fotografía de referencia: selva, ${e.n.toLowerCase()}" style="object-position:${e.pos}"><div><p class="t2">${A.t}</p>
+        <div class="tabs momentos" role="group" aria-label="Momento de la expedición">${A.m.map((m, n) => `<button data-m="${n}" aria-pressed="${n === i}">${m.n}</button>`).join('')}</div>
+        <p class="grande">${e.d}</p><p class="cl">${ic(e.ic)}${e.c}</p><div class="prendas">${e.p.map(p => `<div><img src="${prod(p)}" alt=""><span>${P[p][1]} ${P[p][0]}</span></div>`).join('')}</div>
+        ${fin ? `<div class="fin3"><p class="t2">Un destino extraordinario.<br>Una marca que nos acompaña.</p><button class="btn v s otra">${ic('rotate-ccw')}Volver a explorar</button></div>` : ''}</div>`;
+      gsap.fromTo($('.ficha>img', J), { scale: 1.18 }, { scale: 1, duration: dur(1.2), ease: 'power2.out' }); entra($$('.ficha>div>*:not(.t2,.tabs)', J), { stagger: dur(.07) });
       if (fin) sello('los40');
-      if (innerWidth <= 900) F.scrollIntoView({ block: 'nearest', behavior: quieto ? 'auto' : 'smooth' });
+    };
+    const viajar = () => {
+      if (viajando || act >= 0) return; const s = { t: 0 };
+      if (innerWidth <= 900) encuadra(J);
+      viajando = gsap.to(s, { t: 1, duration: dur(1.5), ease: 'power1.inOut', onUpdate: () => tramo(s.t), onComplete: () => {
+        viajando = null; tramo(1); pin.classList.add('on', 'ok'); ver(0);
+        if (innerWidth <= 900) F.scrollIntoView({ block: 'start', behavior: quieto ? 'auto' : 'smooth' });
+      } });
     };
     J.addEventListener('click', e => {
-      const p = e.target.closest('.pin,.sigue .btn'); if (p) ir(p.dataset.k);
-      if (e.target.closest('.otra')) { vis.length = 0; act = null; if (innerWidth <= 900) encuadra(J); $$('.pin', J).forEach(x => x.classList.remove('on', 'ok')); tramo(); inicio(); }
+      if (e.target.closest('.pin,.viajar')) return viajar();
+      const m = e.target.closest('[data-m]'); if (m) { ver(+m.dataset.m); $(`[data-m="${act}"]`, F).focus({ preventScroll: true }); }
+      if (e.target.closest('.otra')) { vis.clear(); act = -1; pin.classList.remove('on', 'ok'); tramo(0); inicio(); encuadra(J); }
     });
-    J.addEventListener('keydown', e => { const p = e.target.closest?.('.pin'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ir(p.dataset.k); } });
+    pin.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); viajar(); } });
     inicio();
   }
 })();

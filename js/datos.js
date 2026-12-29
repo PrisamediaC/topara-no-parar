@@ -12,7 +12,7 @@ window.D = {
   verbos: [
     ['DESCUBRIR','Con Caracol Radio conectamos a TOPARA con el turismo, los destinos y las ganas de explorar.','serrana'],
     ['EXPERIMENTAR','Con Radioacktiva llevamos la marca a actividades, tendencias y experiencias que invitan a salir de la rutina.','fogata'],
-    ['EXPLORAR','Con LOS40 creamos experiencias extraordinarias que llevan a TOPARA a lugares inesperados.','nieve']
+    ['EXPLORAR','Con LOS40 creamos una experiencia extraordinaria que lleva a TOPARA hasta el Amazonas.','amazonas']
   ],
   escenas: [
     ['Montaña y frío','mountain','nieve','ruiz-h','60% 60%'],
@@ -23,7 +23,7 @@ window.D = {
   estaciones: [
     {id:'caracol',logo:'caracol-radio.svg',nom:'Caracol Radio',v:'DESCUBRIR',img:'luciernaga-ref',bg:'serrana',d:'Conectamos a TOPARA con el turismo, los destinos y las ganas de explorar.',t:['La Luciérnaga','Turismo con TOPARA','Destinos y paisajes colombianos'],b:'Ir a Caracol Radio'},
     {id:'radioacktiva',logo:'radioacktiva.svg',nom:'Radioacktiva',v:'EXPERIMENTAR',img:'fogata',bg:'festival2',d:'Llevamos la marca a actividades, tendencias y experiencias que invitan a salir de la rutina.',t:['San Valentín','Vive Latino','Actividades de Adulto Promedio'],b:'Ir a Radioacktiva'},
-    {id:'los40',logo:'los40-color.png',nom:'LOS40',v:'EXPLORAR',img:'desierto2',bg:'nieve',d:'Creamos experiencias extraordinarias que llevan a TOPARA a lugares inesperados.',t:['LOS40 en la selva','LOS40 en las alturas','LOS40 en el desierto'],b:'Ir a LOS40'}
+    {id:'los40',logo:'los40-color.png',nom:'LOS40',v:'EXPLORAR',img:'selva2',bg:'amazonas',d:'Creamos una experiencia extraordinaria que lleva a TOPARA hasta el Amazonas.',t:['LOS40 en el Amazonas','Transmisión desde la selva','Retos con los talentos'],b:'Ir a LOS40'}
   ],
   destinos: [
     {n:'Valle de Cocora',c:'Montaña: fresco, con neblina y lluvia',ic:'mountain',img:'cocora',ok:'cocuy',ops:['pradera','cocuy','gorgona'],
@@ -45,23 +45,27 @@ window.D = {
     {n:'Caminatas',img:'camino',q:'Porque “salir a tomar aire” ya cuenta como plan. Y como cardio.',p:'napo',r:'Sombra, secado rápido y repelencia al agua.'},
     {n:'Camping',img:'camping',q:'Porque pagas arriendo toda la semana para irte a dormir al piso.',p:'cayambe',r:'Fleece de cuello alto para el frío de la madrugada.'}
   ],
-  expediciones: {
-    selva:{n:'Selva',t:'LOS40 en la selva',img:'selva',pos:'54% 50%',ic:'trees',d:'Una transmisión desde el corazón de la naturaleza.',c:'Cálido y muy húmedo, con lluvia frecuente',p:['tayrona','monteverde','saona']},
-    nevado:{n:'Nevado',t:'LOS40 en las alturas',img:'nieve',pos:'42% 50%',ic:'mountain-snow',d:'Contenido desde un nevado colombiano.',c:'Frío intenso, viento y sol de altura',p:['ruiz-h','guerrero','tomine']},
-    desierto:{n:'Desierto',t:'LOS40 en el desierto',img:'desierto',pos:'82% 50%',ic:'sun',d:'Una experiencia en uno de los escenarios más cálidos del país.',c:'Calor seco, sol directo y brisa fuerte',p:['gorgona','marmolejo','irazu']}
+  /* Expedición de LOS40: un solo destino, tres momentos */
+  amazonas: {
+    t:'LOS40 en el Amazonas',
+    m: [
+      {n:'Amanecer',ic:'sun',img:'selva',pos:'54% 50%',d:'Una transmisión desde el corazón de la naturaleza.',c:'Calor y humedad desde temprano',p:['tayrona','saona','irazu']},
+      {n:'Aguacero',ic:'trees',img:'amazonas',pos:'50% 50%',d:'Se largó a llover. El programa sigue al aire.',c:'Lluvia fuerte y repentina',p:['monteverde','napo','canguro']},
+      {n:'Noche',ic:'tent',img:'amazonas-noche',pos:'50% 50%',d:'Se apagan las luces y la selva pone el sonido.',c:'Húmeda y con insectos: mejor manga y pantalón largos',p:['gorgona','canaima','tikal30']}
+    ]
   },
   menciones: [
     {logo:'caracol-radio.svg',n:'Caracol Radio',g:'Si este fin de semana le provoca coger carretera, haga como nosotros: revise el clima, elija el destino y empaque TOPARA. Hay una prenda para cada lugar que merece ser descubierto. TOPARA. No parar es el plan.'},
     {logo:'radioacktiva.svg',n:'Radioacktiva',g:'Hoy en Actividades de Adulto Promedio nos tocó escalada. Sí, a nosotros. Lo único que nos salió bien fue la pinta, porque íbamos con TOPARA. TOPARA. No parar es el plan.'},
-    {logo:'los40-color.png',n:'LOS40',g:'Esto es LOS40 y no estamos en cabina: estamos en medio de la selva, con lluvia, con música y con TOPARA encima. Siempre hay un lugar más lejos al que llegar. TOPARA. No parar es el plan.'}
+    {logo:'los40-color.png',n:'LOS40',g:'Esto es LOS40 y no estamos en cabina: estamos en pleno Amazonas, con lluvia, con música y con TOPARA encima. Siempre hay un lugar más lejos al que llegar. TOPARA. No parar es el plan.'}
   ],
   meses: [
     {n:'Enero',img:'serrana',r:'Lanzamiento de la plataforma y contenidos iniciales de turismo con Caracol Radio.',a:['Lanzamiento de la plataforma No parar es el plan.','Contenidos iniciales de turismo con Caracol Radio.'],e:['caracol-radio'],c:'Relatos de viaje, recomendaciones de destinos y piezas digitales.',o:'Presentar a TOPARA y abrir la conversación.'},
     {n:'Febrero',img:'fogata',r:'San Valentín desde el glamping + continuidad de Actividades de Adulto Promedio.',a:['San Valentín desde el glamping.','Continuidad de Actividades de Adulto Promedio.'],e:['radioacktiva'],c:'Contenidos de entretenimiento con los talentos, reels e historias.',o:'Mostrar comodidad y funcionalidad en escenarios de frío.'},
-    {n:'Marzo',img:'festival2',r:'Vive Latino + primeras expediciones LOS40.',a:['Vive Latino con los talentos de Radioacktiva.','Primeras expediciones LOS40.'],e:['radioacktiva','los40'],c:'Cobertura del festival, retos con talentos y menciones en radio.',o:'Demostrar que la marca se adapta del calor del día al frío de la noche.'},
-    {n:'Abril',img:'desierto2',r:'Expediciones LOS40 + sostenimiento de Actividades de Adulto Promedio.',a:['Expediciones LOS40.','Sostenimiento de Actividades de Adulto Promedio.'],e:['los40','radioacktiva'],c:'Transmisiones especiales, videos de expedición y episodios de la sección.',o:'Asociar a TOPARA con experiencias extraordinarias.'},
+    {n:'Marzo',img:'festival2',r:'Vive Latino + primeros contenidos de LOS40 rumbo al Amazonas.',a:['Vive Latino con los talentos de Radioacktiva.','Primeros contenidos de LOS40 rumbo al Amazonas.'],e:['radioacktiva','los40'],c:'Cobertura del festival, retos con talentos y menciones en radio.',o:'Demostrar que la marca se adapta del calor del día al frío de la noche.'},
+    {n:'Abril',img:'selva2',r:'LOS40 en el Amazonas + sostenimiento de Actividades de Adulto Promedio.',a:['Expedición LOS40 en el Amazonas.','Sostenimiento de Actividades de Adulto Promedio.'],e:['los40','radioacktiva'],c:'Transmisiones especiales, videos de expedición y episodios de la sección.',o:'Asociar a TOPARA con una experiencia extraordinaria.'},
     {n:'Mayo',img:'camino',r:'Nuevas experiencias, turismo y contenidos de TOPARA para frío y calor.',a:['Nuevas experiencias y turismo.','Contenidos de TOPARA para frío y calor.'],e:['caracol-radio','radioacktiva','los40'],c:'Fotografías y contenidos de producto, relatos y recomendaciones.',o:'Reforzar que hay una prenda para cada clima y cada plan.'},
     {n:'Junio',img:'cima',r:'Sostenimiento, amplificación digital y consolidación de posicionamiento.',a:['Sostenimiento en radio.','Amplificación digital.','Consolidación de posicionamiento.'],e:['caracol-radio','radioacktiva','los40'],c:'Lo mejor de la expedición en reels, historias y publicaciones.',o:'Dejar a TOPARA entre las primeras opciones al pensar en aventura.'}
   ],
-  sellos: {caracol:['Destinos','map-pin','caracol'],radioacktiva:['Mochila lista','backpack','radioacktiva'],gallo:['Adulto promedio','footprints','sostenimiento'],los40:['Expedición','mountain-snow','los40']}
+  sellos: {caracol:['Destinos','map-pin','caracol'],radioacktiva:['Mochila lista','backpack','radioacktiva'],gallo:['Adulto promedio','footprints','sostenimiento'],los40:['Amazonas','trees','los40']}
 };

@@ -277,6 +277,8 @@ section.verde,section.papel,section.noche{padding-block:clamp(84px,9vw,150px)}
 .prendas div{background:var(--crema);color:var(--oscuro);display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:14px;line-height:1.25;font-weight:700}
 .prendas img{width:62px;height:104px;object-fit:contain;flex:none}
 .sigue{margin-top:16px}
+.origen circle{fill:var(--cielo);stroke:var(--oscuro);stroke-width:4}.origen text{font:italic 800 34px var(--kv);fill:var(--crema);text-transform:uppercase;paint-order:stroke;stroke:var(--oscuro);stroke-width:8px;stroke-linejoin:round}
+.momentos{margin:14px 0}.momentos button{border-color:var(--crema);color:var(--crema)}.momentos button:hover{background:rgb(245 233 200/.18)}.momentos button[aria-pressed=true]{background:var(--crema);color:var(--oscuro)}
 .ficha .fin3{background:var(--crema);color:var(--oscuro);padding:16px 20px;margin-top:16px}.ficha .fin3 .t2{font-size:clamp(28px,2.7vw,42px);color:var(--bosque);margin-bottom:10px}
 
 /* ---------- 9 Amplificación ---------- */
