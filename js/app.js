@@ -1,4 +1,4 @@
-/* Navegación, scroll narrativo, ecosistema, amplificación y timeline */
+/* Navegación, scroll narrativo, ecosistema, amplificación, timeline e inversión */
 (() => {
   const { $, $$, ic, prod, foto, quieto, dur } = U, P = D.prendas;
   gsap.registerPlugin(ScrollTrigger);
@@ -180,6 +180,40 @@
     ms.forEach((m, i) => m.addEventListener('click', () => sel(i)));
     const ro = new ResizeObserver(pinta); ms.forEach(m => ro.observe(m)); ro.observe(R);
     sel(0);
+  }
+
+  /* Inversión: cada acción que se suma acerca al explorador a la cima */
+  {
+    const I = D.inversion, B = $('#boletas'), on = new Set(), filas = I.flatMap((m, a) => m.i.map(([n, v], b) => ({ k: a + '-' + b, a, v }))), total = filas.reduce((s, f) => s + f.v, 0);
+    B.innerHTML = I.map((m, a) => `<article class="boleta"><img src="assets/logos/${m.logo}" alt="${m.n}"><div>${m.i.map(([n, v], b) => `<button class="accion" data-k="${a}-${b}" aria-pressed="false"><i>${ic('check')}</i><span>${n}${m.juntos ? '*' : ''}</span><b>$${v} M</b></button>`).join('')}</div></article>`).join('');
+    const cam = 'M20 372C70 366 92 330 134 322S196 338 232 306S286 232 330 226S392 246 428 208S478 118 520 112S570 126 600 92S640 40 668 34';
+    $('#subida').innerHTML = `<defs><clipPath id="ladera"><path d="${cam}C700 60 726 128 760 150V420H0V376Z"/></clipPath></defs>
+      <g clip-path="url(#ladera)"><rect width="760" height="420" fill="#28563C"/>${[34, 68, 102, 136, 170, 204, 238, 272].map((d, i) => `<path d="${cam}C700 60 726 128 760 150" transform="translate(${i * 5} ${d})" fill="none" stroke="#F5E9C8" stroke-opacity="${.34 - i * .03}" stroke-width="1.5"/>`).join('')}</g>
+      <path d="${cam}" fill="none" stroke="#F5E9C8" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"/><path class="hecho" d="${cam}" fill="none" stroke="#F5E9C8" stroke-width="7" stroke-linecap="round"/>
+      <g class="bandera" transform="translate(668 34)"><path d="M0 0V-64" stroke="#F5E9C8" stroke-width="4"/><path d="M2-64L46-50L2-34Z" fill="#8FC1DE"/></g>
+      <g class="yo"><circle r="24" fill="#F5E9C8" stroke="#0B3021" stroke-width="4"/><g color="#0B3021" transform="translate(-14 -14)"><use href="#i-footprints" width="28" height="28" class="ic"/></g></g>`;
+    const c = $('#subida .hecho'), yo = $('#subida .yo'), L = c.getTotalLength(), est = { v: 0 }, todo = $('#todo');
+    const pinta = () => {
+      const l = L * est.v / total, z = c.getPointAtLength(l); c.setAttribute('stroke-dasharray', `${l} 9999`); c.style.opacity = l > 1 ? 1 : 0;
+      yo.setAttribute('transform', `translate(${z.x} ${z.y - 26})`); $('#suma').textContent = `$${Math.round(est.v)} M`;
+    };
+    const lleno = () => on.size === filas.length;
+    const estado = () => {
+      const s = filas.reduce((t, f) => t + (on.has(f.k) ? f.v : 0), 0), marcas = I.filter((m, a) => filas.some(f => f.a === a && on.has(f.k))).map(m => m.n);
+      $$('.accion', B).forEach(b => b.setAttribute('aria-pressed', on.has(b.dataset.k)));
+      $('#sumaT').textContent = lleno() ? 'La expedición completa, con las tres marcas.' : marcas.length ? 'Vas con ' + marcas.join(', ').replace(/, ([^,]*)$/, ' y $1') + '.' : 'Estás en el campamento base.';
+      todo.innerHTML = lleno() ? ic('rotate-ccw') + 'Volver al campamento base' : ic('mountain') + 'Subir con todo';
+      gsap.to(est, { v: s, duration: dur(.9), ease: 'power2.inOut', overwrite: true, onUpdate: pinta, onComplete: () => { pinta(); if (s === total) gsap.fromTo('#subida .bandera path:last-child', { scaleX: .5 }, { scaleX: 1, duration: dur(.7), ease: 'elastic.out(1,.4)' }); } });
+    };
+    B.addEventListener('click', e => {
+      const b = e.target.closest('.accion'); if (!b) return; const a = +b.dataset.k[0], poner = !on.has(b.dataset.k);
+      /* En LOS40 las dos acciones van siempre juntas */
+      const ks = I[a].juntos ? filas.filter(f => f.a === a).map(f => f.k) : [b.dataset.k];
+      ks.forEach(k => poner ? on.add(k) : on.delete(k)); estado();
+      if (I[a].juntos) gsap.fromTo('#nota40', { x: -10 }, { x: 0, duration: dur(.6), ease: 'elastic.out(1,.35)' });
+    });
+    todo.addEventListener('click', () => { const l = lleno(); on.clear(); if (!l) filas.forEach(f => on.add(f.k)); estado(); });
+    estado(); pinta();
   }
 
   addEventListener('load', () => ScrollTrigger.refresh());

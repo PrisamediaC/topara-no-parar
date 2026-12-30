@@ -21,7 +21,7 @@ window.D = {
     ['Camping y aventura','tent','camping','cayambe','40% 50%']
   ],
   estaciones: [
-    {id:'caracol',logo:'caracol-radio.svg',nom:'Caracol Radio',v:'DESCUBRIR',img:'luciernaga-ref',bg:'serrana',d:'Conectamos a TOPARA con el turismo, los destinos y las ganas de explorar.',t:['La Luciérnaga','Turismo con TOPARA','Destinos y paisajes colombianos'],b:'Ir a Caracol Radio'},
+    {id:'caracol',logo:'caracol-radio.svg',nom:'Caracol Radio',v:'DESCUBRIR',img:'luciernaga-ref',bg:'serrana',d:'Conectamos a TOPARA con el turismo, los destinos y las ganas de explorar.',t:['La Luciérnaga','Turismo con TOPARA','Prendas TOPARA en cabina'],b:'Ir a Caracol Radio'},
     {id:'radioacktiva',logo:'radioacktiva.svg',nom:'Radioacktiva',v:'EXPERIMENTAR',img:'fogata',bg:'festival2',d:'Llevamos la marca a actividades, tendencias y experiencias que invitan a salir de la rutina.',t:['San Valentín','Vive Latino','Actividades de Adulto Promedio'],b:'Ir a Radioacktiva'},
     {id:'los40',logo:'los40-color.png',nom:'LOS40',v:'EXPLORAR',img:'selva2',bg:'amazonas',d:'Creamos una experiencia extraordinaria que lleva a TOPARA hasta el Amazonas.',t:['LOS40 en el Amazonas','Transmisión desde la selva','Retos con los talentos'],b:'Ir a LOS40'}
   ],
@@ -55,17 +55,22 @@ window.D = {
     ]
   },
   menciones: [
-    {logo:'caracol-radio.svg',n:'Caracol Radio',g:'Si este fin de semana le provoca coger carretera, haga como nosotros: revise el clima, elija el destino y empaque TOPARA. Hay una prenda para cada lugar que merece ser descubierto. TOPARA. No parar es el plan.'},
+    {logo:'caracol-radio.svg',n:'Caracol Radio',g:'Nosotros seguimos en cabina, pero ya con la pinta puesta: hoy vinimos vestidos de TOPARA. Si a usted le provoca coger carretera, revise el clima, elija el destino y empaque. Hay una prenda para cada lugar que merece ser descubierto. TOPARA. No parar es el plan.'},
     {logo:'radioacktiva.svg',n:'Radioacktiva',g:'Hoy en Actividades de Adulto Promedio nos tocó escalada. Sí, a nosotros. Lo único que nos salió bien fue la pinta, porque íbamos con TOPARA. TOPARA. No parar es el plan.'},
     {logo:'los40-color.png',n:'LOS40',g:'Esto es LOS40 y no estamos en cabina: estamos en pleno Amazonas, con lluvia, con música y con TOPARA encima. Siempre hay un lugar más lejos al que llegar. TOPARA. No parar es el plan.'}
   ],
   meses: [
-    {n:'Enero',img:'serrana',r:'Lanzamiento de la plataforma y contenidos iniciales de turismo con Caracol Radio.',a:['Lanzamiento de la plataforma No parar es el plan.','Contenidos iniciales de turismo con Caracol Radio.'],e:['caracol-radio'],c:'Relatos de viaje, recomendaciones de destinos y piezas digitales.',o:'Presentar a TOPARA y abrir la conversación.'},
-    {n:'Febrero',img:'fogata',r:'San Valentín desde el glamping + continuidad de Actividades de Adulto Promedio.',a:['San Valentín desde el glamping.','Continuidad de Actividades de Adulto Promedio.'],e:['radioacktiva'],c:'Contenidos de entretenimiento con los talentos, reels e historias.',o:'Mostrar comodidad y funcionalidad en escenarios de frío.'},
+    {n:'Febrero',img:'fogata',r:'Lanzamiento con Caracol Radio + San Valentín desde el glamping.',a:['Lanzamiento de la plataforma No parar es el plan.','Contenidos de turismo desde la cabina de La Luciérnaga.','San Valentín desde el glamping.'],e:['caracol-radio','radioacktiva'],c:'Relatos y recomendaciones en cabina, reels e historias.',o:'Presentar a TOPARA y mostrar su funcionalidad en frío.'},
     {n:'Marzo',img:'festival2',r:'Vive Latino + primeros contenidos de LOS40 rumbo al Amazonas.',a:['Vive Latino con los talentos de Radioacktiva.','Primeros contenidos de LOS40 rumbo al Amazonas.'],e:['radioacktiva','los40'],c:'Cobertura del festival, retos con talentos y menciones en radio.',o:'Demostrar que la marca se adapta del calor del día al frío de la noche.'},
     {n:'Abril',img:'selva2',r:'LOS40 en el Amazonas + sostenimiento de Actividades de Adulto Promedio.',a:['Expedición LOS40 en el Amazonas.','Sostenimiento de Actividades de Adulto Promedio.'],e:['los40','radioacktiva'],c:'Transmisiones especiales, videos de expedición y episodios de la sección.',o:'Asociar a TOPARA con una experiencia extraordinaria.'},
     {n:'Mayo',img:'camino',r:'Nuevas experiencias, turismo y contenidos de TOPARA para frío y calor.',a:['Nuevas experiencias y turismo.','Contenidos de TOPARA para frío y calor.'],e:['caracol-radio','radioacktiva','los40'],c:'Fotografías y contenidos de producto, relatos y recomendaciones.',o:'Reforzar que hay una prenda para cada clima y cada plan.'},
-    {n:'Junio',img:'cima',r:'Sostenimiento, amplificación digital y consolidación de posicionamiento.',a:['Sostenimiento en radio.','Amplificación digital.','Consolidación de posicionamiento.'],e:['caracol-radio','radioacktiva','los40'],c:'Lo mejor de la expedición en reels, historias y publicaciones.',o:'Dejar a TOPARA entre las primeras opciones al pensar en aventura.'}
+    {n:'Junio',img:'escalada',r:'Actividades de Adulto Promedio + turismo con Caracol Radio.',a:['Continuidad de Actividades de Adulto Promedio.','Contenidos de turismo desde la cabina de La Luciérnaga.'],e:['radioacktiva','caracol-radio'],c:'Episodios de la sección, relatos en cabina y piezas digitales.',o:'Mantener a TOPARA presente en la conversación.'},
+    {n:'Julio',img:'cima',r:'Sostenimiento, amplificación digital y consolidación de posicionamiento.',a:['Sostenimiento en radio.','Amplificación digital.','Consolidación de posicionamiento.'],e:['caracol-radio','radioacktiva','los40'],c:'Lo mejor de la expedición en reels, historias y publicaciones.',o:'Dejar a TOPARA entre las primeras opciones al pensar en aventura.'}
   ],
-  sellos: {caracol:['Destinos','map-pin','caracol'],radioacktiva:['Mochila lista','backpack','radioacktiva'],gallo:['Adulto promedio','footprints','sostenimiento'],los40:['Amazonas','trees','los40']}
+  /* Inversión en millones de pesos. juntos:true = sus acciones se eligen y se quitan a la vez */
+  inversion: [
+    {logo:'caracol-radio.svg',n:'Caracol Radio',i:[['Contenidos con product placement',188]]},
+    {logo:'radioacktiva.svg',n:'Radioacktiva',i:[['Contenidos',72],['Vive Latino',50],['Experiencias',80]]},
+    {logo:'los40-color.png',n:'LOS40',juntos:true,i:[['Contenido',78],['Experiencia',42]]}
+  ]
 };

@@ -7,24 +7,6 @@
   const dur = s => quieto ? 0 : s;
   window.U = { $, $$, ic, prod, foto, quieto, dur };
 
-  /* Bitácora de sellos: cada juego terminado deja una marca que reaparece en el cierre */
-  const ganados = new Set();
-  const pintarSellos = () => {
-    $('#bitacora').innerHTML = `<p class="t2">${ganados.size === 4 ? 'Bitácora completa' : 'Tu bitácora'}</p><p>${ganados.size === 4 ? 'Cuatro sellos, cero excusas para quedarse en casa.' : 'Cada juego del recorrido deja un sello. Toca los que faltan.'}</p><div>` +
-      Object.entries(D.sellos).map(([k, [t, i]]) => `<button class="sello ${ganados.has(k) ? 'ok' : ''}" data-s="${k}" aria-label="${t}: ${ganados.has(k) ? 'sello obtenido' : 'pendiente, ir al juego'}"><i>${ic(i)}</i>${t}</button>`).join('') + '</div>';
-  };
-  $('#bitacora').addEventListener('click', e => { const b = e.target.closest('.sello'); if (b) irAJuego(b.dataset.s); });
-  const juegos = { caracol: '#juegoDestinos', radioacktiva: '#juegoMochila', gallo: '#ruleta', los40: '#juegoMapa' };
-  const irAJuego = k => scrollTo({ top: $(juegos[k]).getBoundingClientRect().top + scrollY - 30, behavior: quieto ? 'auto' : 'smooth' });
-  const sello = k => {
-    if (ganados.has(k)) return;
-    ganados.add(k); pintarSellos();
-    const [t, i] = D.sellos[k], a = $('#aviso');
-    a.innerHTML = `<i>${ic(i)}</i><span>Sello obtenido:<br>${t}</span>`;
-    gsap.timeline().set(a, { visibility: 'visible' }).fromTo(a, { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: dur(.4), ease: 'back.out(1.6)' })
-      .from('#aviso i', { scale: 2.6, opacity: 0, duration: dur(.3), ease: 'power3.in' }, '<.15').to(a, { y: 90, opacity: 0, duration: dur(.35), delay: 3 }).set(a, { visibility: 'hidden' });
-  };
-  pintarSellos();
   const entra = (sel, o = {}) => gsap.from(sel, { y: 26, opacity: 0, duration: dur(.5), stagger: dur(.06), ease: 'power2.out', clearProps: 'all', ...o });
   /* Una copia del producto vuela desde la opción hasta su lugar */
   const volar = (img, hasta, fin) => {
@@ -66,7 +48,7 @@
     const fin = () => {
       J.innerHTML = `<div class="fin"><p class="t2">Cada destino tiene su clima.<br>TOPARA tiene el plan.</p><div class="fila">${D.destinos.map(d => `<img src="${prod(d.ok)}" alt="${P[d.ok][0]}">`).join('')}</div>
         <p class="grande"><b>${bien} de 3.</b> ${['Tranquilo: para eso está TOPARA.', 'Ya tienes con qué empezar el viaje.', 'Un destino más y te contratan de guía.', 'Colombia te está esperando.'][bien]}</p><button class="btn v otra">${ic('rotate-ccw')}Volver a jugar</button></div>`;
-      entra($$('.fin>*', J)); entra($$('.fila img', J), { y: 80, stagger: dur(.12) }); sello('caracol');
+      entra($$('.fin>*', J)); entra($$('.fila img', J), { y: 80, stagger: dur(.12) });
     };
     J.addEventListener('click', e => {
       const o = e.target.closest('.op'); if (o) return elegir(o.dataset.k, o);
@@ -111,7 +93,7 @@
         <div class="bots">${todo ? '' : `<button class="btn v s" data-p="${otro}">Ahora, ${otro === 'festival' ? 'el festival' : 'el glamping'}${ic('arrow-right')}</button>`}<button class="btn v s otra">${ic('rotate-ccw')}Volver a empacar</button></div></div></div>`;
       const l = $('.lay', J).getBoundingClientRect();
       gsap.from($$('.lay .it', J), { x: (i, t) => l.width * (.47 - parseFloat(t.style.left) / 100), y: (i, t) => l.height * (.5 - parseFloat(t.style.top) / 100), scale: .1, opacity: 0, duration: dur(.8), stagger: dur(.09), ease: 'back.out(1.5)' });
-      entra($$('.lay-g .d>*', J)); sello('radioacktiva');
+      entra($$('.lay-g .d>*', J));
     };
     J.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
@@ -150,7 +132,7 @@
       const t = $('.act', S); gsap.from(t, { y: 70, rotate: 4, opacity: 0, duration: dur(.6), ease: 'back.out(1.4)', clearProps: 'all' }); gsap.from($('.pz img', S), { y: 40, opacity: 0, delay: dur(.3), duration: dur(.4) });
       ScrollTrigger.refresh();
       const r = t.getBoundingClientRect(); if (r.bottom > innerHeight) scrollBy({ top: Math.min(r.bottom - innerHeight + 40, r.top - 60), behavior: quieto ? 'auto' : 'smooth' });
-      sello('gallo');
+     
     };
     btn.addEventListener('click', girar);
     S.addEventListener('click', e => { if (e.target.closest('.girar2')) { R.scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' }); setTimeout(girar, quieto ? 0 : 550); } });
@@ -178,7 +160,6 @@
         <p class="grande">${e.d}</p><p class="cl">${ic(e.ic)}${e.c}</p><div class="prendas">${e.p.map(p => `<div><img src="${prod(p)}" alt=""><span>${P[p][1]} ${P[p][0]}</span></div>`).join('')}</div>
         ${fin ? `<div class="fin3"><p class="t2">Un destino extraordinario.<br>Una marca que nos acompaña.</p><button class="btn v s otra">${ic('rotate-ccw')}Volver a explorar</button></div>` : ''}</div>`;
       gsap.fromTo($('.ficha>img', J), { scale: 1.18 }, { scale: 1, duration: dur(1.2), ease: 'power2.out' }); entra($$('.ficha>div>*:not(.t2,.tabs)', J), { stagger: dur(.07) });
-      if (fin) sello('los40');
     };
     const viajar = () => {
       if (viajando || act >= 0) return; const s = { t: 0 };

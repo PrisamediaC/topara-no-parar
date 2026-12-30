@@ -4,9 +4,10 @@ Abrir `index.html` con doble clic (funciona sin internet) o subir la carpeta com
 
 ## Presentar
 - Flechas derecha e izquierda: saltar entre secciones. Brújula inferior izquierda: menú.
-- Los sellos de la bitácora se reinician al recargar la página.
+- La sección Inversión empieza en $0 M: toca cada acción para sumarla, o «Subir con todo» para ver el total.
 
 ## Editar
+- Precios: bloque `inversion` en `js/datos.js`; la suma y la ruta se ajustan solas.
 - Textos de juegos, prendas, guiones y calendario: `js/datos.js`. Textos de cada sección: `index.html`. Colores: inicio de `css/estilos.css`.
 - Reemplazar un logo: conservar el nombre del archivo en `assets/logos/` (`-blanco` = versión para fondos oscuros).
 - Reemplazar una foto: conservar el nombre en `assets/img/`.
